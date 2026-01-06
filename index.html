@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ich liebe dich</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid #f472b6;
+            z-index: 10;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .heart-icon {
+            color: #ec4899;
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #9d174d;
+            /* Deutlich größere Schrift und Großbuchstaben */
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .message {
+            color: #be185d;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ec4899, transparent);
+            margin: 2rem 0;
+        }
+
+        /* Schwebende Symbole */
+        .particle {
+            position: absolute;
+            color: #f472b6;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hintergrund-Animation -->
+    <div id="particles"></div>
+
+    <div class="card">
+        <div class="heart-icon">❤️</div>
+        <h1>ICH LIEBE DICH</h1>
+        <div class="divider"></div>
+        <div class="message">
+            <p>Ich wünsche dir einen<br>erfolgreichen</p>
+            <p class="mt-2 text-2xl font-black uppercase tracking-wide">ersten Tag!</p>
+            <p class="mt-6 text-xl">✨ Ich bete für dich! ✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Hintergrund-Partikel generieren
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const icons = ['❤️', '💖', '✨', '🌸', '🙏'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = icons[Math.floor(Math.random() * icons.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                particle.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        window.onload = createParticles;
+    </script>
+</body>
+</html>
